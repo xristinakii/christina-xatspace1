@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRISTINA | Purple Space</title>
+<style>
+
+:root{
+ --plum:#28103f;--violet:#6d3292;--orchid:#b77ae0;--pink:#f0c9ff;
+ --lilac:#ead7fa;--cream:#fff9ff;--line:rgba(225,190,255,.55);
+ --shadow:0 24px 70px rgba(27,5,45,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff7ff;font-family:Georgia,'Times New Roman',serif;
+ background:radial-gradient(ellipse at 12% 10%,#b77ad9 0,transparent 30%),
+ radial-gradient(ellipse at 88% 30%,#8d55b8 0,transparent 32%),
+ radial-gradient(ellipse at 50% 100%,#51236f 0,transparent 48%),
+ linear-gradient(135deg,#321447,#552477 48%,#28103d);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+ background-image:radial-gradient(#fff 1.1px,transparent 1.7px),radial-gradient(#ffeaff 1px,transparent 1.8px),radial-gradient(#e9baff 1.3px,transparent 2px);
+ background-size:61px 61px,97px 97px,143px 143px;background-position:0 0,42px 61px,19px 31px}
+.wrap{position:relative;width:min(1180px,94%);margin:34px auto 55px}
+.cover{position:relative;isolation:isolate;overflow:hidden;text-align:center;min-height:350px;
+ display:grid;place-content:center;padding:45px 20px;border:1px solid var(--line);border-radius:30px;
+ background:linear-gradient(115deg,rgba(20,5,35,.76),rgba(67,23,93,.48)),
+ url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=90') center 48%/cover;
+ box-shadow:var(--shadow),inset 0 0 65px rgba(218,160,255,.18)}
+.cover:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,230,255,.28);border-radius:23px;pointer-events:none}
+.cover:after{content:"✧  ✦  ♡  ✦  ✧  ♡  ✦  ✧";position:absolute;bottom:19px;left:0;right:0;color:#f5dcff;letter-spacing:.8em;font-size:13px;text-shadow:0 0 12px #dca2ff}
+.crown{font-size:30px;color:#ffe7ff;text-shadow:0 0 18px #e4aaff;margin-bottom:8px}
+.cover h1{position:relative;margin:0;font-size:clamp(48px,10vw,100px);letter-spacing:.16em;
+ color:#fff5ff;text-shadow:0 0 5px #fff,0 0 18px #e3a5ff,0 0 42px #bd64f4,4px 5px 0 #41165e}
+.cover p{margin:15px 0 0;letter-spacing:.38em;font:600 12px Arial,sans-serif;color:#f4dfff}
+.butterfly{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 0 12px #d68aff);animation:float 6s ease-in-out infinite}
+.b1{left:8%;top:25%;font-size:clamp(30px,4vw,50px)}.b2{right:9%;top:17%;font-size:clamp(27px,3.5vw,45px);animation-delay:-2s}
+.b3{left:17%;bottom:17%;font-size:34px;animation-delay:-3.5s}.b4{right:18%;bottom:18%;font-size:38px;animation-delay:-1s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translate(12px,-17px) rotate(9deg)}}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px 0}
+.nav button,.action{border:1px solid rgba(240,207,255,.48);border-radius:999px;padding:12px 17px;
+ color:#f9eaff;background:linear-gradient(135deg,rgba(117,57,151,.9),rgba(66,28,91,.95));
+ font:700 11px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s}
+.nav button:hover,.nav button.active,.action:hover{transform:translateY(-3px);background:linear-gradient(135deg,#d49aef,#8748b1);
+ box-shadow:0 8px 24px #c77aff55;color:#fff}
+main,.admin{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(244,220,255,.72);border-radius:26px;padding:clamp(20px,3.5vw,38px);
+ background:radial-gradient(ellipse at 50% 0%,rgba(190,126,230,.38),transparent 48%),
+ linear-gradient(145deg,rgba(79,39,105,.97),rgba(39,17,60,.98) 58%,rgba(69,30,91,.97));
+ box-shadow:0 22px 65px rgba(15,3,26,.42),inset 0 0 45px rgba(232,194,255,.12);backdrop-filter:blur(12px)}
+main:before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,239,255,.22);border-radius:19px;pointer-events:none;z-index:-1}
+main:after{content:"✧     ✦       ♡       ✦     ✧";position:absolute;top:13px;left:0;right:0;text-align:center;color:rgba(255,245,255,.46);font-size:13px;letter-spacing:1.15em;pointer-events:none;z-index:-1}
+.section{display:none}.section.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.section h2{position:relative;width:max-content;max-width:100%;margin:8px auto 10px;padding:12px 42px 11px;
+ border:1px solid rgba(255,238,255,.62);border-radius:999px;color:#fff;font-size:clamp(25px,4vw,35px);
+ letter-spacing:.16em;text-shadow:0 0 7px #fff,0 0 19px #edc9ff,0 0 32px #d08aff;
+ background:linear-gradient(120deg,rgba(173,112,210,.48),rgba(67,30,94,.7),rgba(173,112,210,.48));
+ box-shadow:0 0 18px rgba(220,166,255,.25),inset 0 0 18px rgba(255,255,255,.1)}
+.section h2:before,.section h2:after{content:"🦋";position:absolute;top:50%;transform:translateY(-50%);font-size:19px;filter:grayscale(1) brightness(2.2) drop-shadow(0 0 6px #fff)}
+.section h2:before{left:13px}.section h2:after{right:13px}
+.section .hint{margin:0 auto 27px;max-width:700px;text-align:center;color:#f1ddff;font:13px/1.8 Arial,sans-serif;text-shadow:0 1px 9px #160722;
+ padding-bottom:16px;border-bottom:1px solid rgba(238,207,255,.25)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:18px}
+.tile{position:relative;overflow:hidden;padding:9px;border:1px solid rgba(222,177,255,.55);border-radius:17px;
+ background:linear-gradient(145deg,rgba(120,69,151,.65),rgba(45,22,63,.95));box-shadow:0 9px 24px #10051d66;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 15px 32px #08020f99,0 0 18px #d38cff44}
+.tile:before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,232,255,.18);border-radius:13px;pointer-events:none;z-index:1}
+.tile img{display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;background:#1a0828}
+.tile strong{display:block;padding:12px 5px 7px;text-align:center;color:#ffeaff;font:600 12px Arial,sans-serif;letter-spacing:.06em;overflow-wrap:anywhere}
+.empty{grid-column:1/-1;border:1px dashed rgba(225,183,255,.55);border-radius:16px;padding:34px 20px;text-align:center;color:#e3c9f3;background:rgba(255,255,255,.035);font:13px/1.8 Arial,sans-serif}
+.admin{margin-top:22px;display:none}.admin.open{display:block}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin h2{font-size:23px}.admin .hint{text-align:left}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.field label{display:block;margin:0 0 7px;color:#f0d7ff;font:12px Arial,sans-serif}
+.field input,.field select{width:100%;padding:12px;border:1px solid rgba(225,190,255,.45);border-radius:11px;background:#1b0b29;color:#fff;font:13px Arial,sans-serif}
+.field input::placeholder{color:#bda0ce}.field select option{background:#241033;color:#fff}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap}.action.primary{background:linear-gradient(135deg,#d49aef,#8748b1);color:#fff}
+.manage-list{display:grid;gap:8px;margin-top:17px}
+.manage-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #ffffff24;border-radius:11px;background:#ffffff09;font:12px Arial,sans-serif}
+.manage-row span{overflow-wrap:anywhere}.delete{border:1px solid #e6a8ff;border-radius:8px;background:#4b205e;color:#ffeaff;padding:8px 11px;cursor:pointer}
+.note{margin:14px 0 0;color:#c7a8d8;font:11px/1.7 Arial,sans-serif}.status{min-height:18px;margin-top:11px;color:#f1d4ff;font:12px Arial,sans-serif}
+footer{text-align:center;padding:25px 10px 10px;color:#d4b0e8;font:11px Arial,sans-serif;letter-spacing:.16em}
+footer .action{margin-top:13px}
+@media(max-width:600px){.wrap{width:94%;margin:16px auto 30px}.cover{min-height:260px}.cover:after{letter-spacing:.35em}
+ .nav{gap:7px}.nav button{padding:10px 12px;font-size:10px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile img{height:135px}
+ main,.admin{padding:17px}.admin-head{justify-content:center;text-align:center}}
+@media(max-width:360px){.gallery{grid-template-columns:1fr}}
+
+
+/* Floating butterflies across the whole page background */
+.bg-butterflies{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-butterflies span{position:absolute;opacity:.82;filter:grayscale(1) brightness(2.2) drop-shadow(0 0 13px #fff) drop-shadow(0 0 24px #e9caff);animation:bgFlutter 11s ease-in-out infinite}
+.bg-butterflies span:nth-child(1){left:4%;top:24%;font-size:38px;animation-delay:-2s}
+.bg-butterflies span:nth-child(2){right:5%;top:38%;font-size:46px;animation-delay:-6s}
+.bg-butterflies span:nth-child(3){left:12%;top:78%;font-size:30px;animation-delay:-4s}
+.bg-butterflies span:nth-child(4){right:15%;top:82%;font-size:35px;animation-delay:-8s}
+.bg-butterflies span:nth-child(5){left:48%;top:8%;font-size:27px;animation-delay:-1s}
+@keyframes bgFlutter{0%,100%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(18px,-26px,0) rotate(13deg)}}
+.wrap{z-index:1}
+
+
+.bg-butterflies:after{content:"✧  ✦  ⋆  ✧  ✦  ⋆  ✧  ✦  ⋆";position:absolute;inset:0;
+ color:rgba(255,255,255,.55);font-size:20px;letter-spacing:2.4em;line-height:5.7;
+ text-shadow:0 0 9px #fff,0 0 18px #e8caff;white-space:normal;overflow:hidden;
+ animation:glitterPulse 3.8s ease-in-out infinite}
+@keyframes glitterPulse{0%,100%{opacity:.35}50%{opacity:.9}}
+
+</style>
+</head>
+<body>
+<div class="bg-butterflies" aria-hidden="true"><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span></div>
+<div class="wrap">
+<header class="cover"><span class="butterfly b1" aria-hidden="true">🦋</span><span class="butterfly b2" aria-hidden="true">🦋</span><span class="butterfly b3" aria-hidden="true">🦋</span><span class="butterfly b4" aria-hidden="true">🦋</span><div class="crown">♛ ✦ ♛</div><h1>CHRISTINA</h1><p>♡ MY PURPLE WORLD ♡</p></header>
+<nav class="nav" aria-label="Κατηγορίες">
+<button class="active" data-target="gif">GIF</button><button data-target="pcback">PC BACK</button><button data-target="avatars">AVATARS</button><button data-target="signatures">SIGNATURES</button><button data-target="backgrounds">BACKGROUNDS</button><button data-target="glitter">GLITTER</button><button data-target="decorations">DECORATIONS</button><button data-target="collection">MY COLLECTION</button>
+</nav>
+<main>
+<section class="section active" id="gif"><h2>GIF</h2><p class="hint">Κινούμενες εικόνες και μικρές μαγικές στιγμές.</p><div class="gallery" id="gallery-gif"></div></section>
+<section class="section" id="pcback"><h2>PC BACK</h2><p class="hint">Wallpapers για την οθόνη του υπολογιστή σου.</p><div class="gallery" id="gallery-pcback"></div></section>
+<section class="section" id="avatars"><h2>AVATARS</h2><p class="hint">Εικόνες προφίλ και avatar.</p><div class="gallery" id="gallery-avatars"></div></section>
+<section class="section" id="signatures"><h2>SIGNATURES</h2><p class="hint">Υπογραφές, ονόματα και δημιουργίες.</p><div class="gallery" id="gallery-signatures"></div></section>
+<section class="section" id="backgrounds"><h2>BACKGROUNDS</h2><p class="hint">Φόντα για προφίλ και σελίδες.</p><div class="gallery" id="gallery-backgrounds"></div></section>
+<section class="section" id="glitter"><h2>GLITTER</h2><p class="hint">Λάμψεις, glitter και αστραφτερές εικόνες.</p><div class="gallery" id="gallery-glitter"></div></section>
+<section class="section" id="decorations"><h2>DECORATIONS</h2><p class="hint">Πεταλούδες, καρδιές, λουλούδια και στολίδια.</p><div class="gallery" id="gallery-decorations"></div></section>
+<section class="section" id="collection"><h2>MY COLLECTION</h2><p class="hint">Η προσωπική συλλογή της Christina.</p><div class="gallery" id="gallery-collection"></div></section>
+</main>
+<section class="admin" id="admin"><div class="admin-head"><h2>♛ Διαχειριστής περιεχομένου</h2><span style="color:#cba6e5;font:11px Arial">CHRISTINA ADMIN</span></div>
+<p class="hint">Πρόσθεσε εικόνες ή GIF στις κατηγορίες σου και αφαίρεσε όσα δεν χρειάζεσαι.</p>
+<div class="admin-grid">
+<div class="field"><label for="category">Κατηγορία</label><select id="category"><option value="gif">GIF</option><option value="pcback">PC BACK</option><option value="avatars">AVATARS</option><option value="signatures">SIGNATURES</option><option value="backgrounds">BACKGROUNDS</option><option value="glitter">GLITTER</option><option value="decorations">DECORATIONS</option><option value="collection">MY COLLECTION</option></select></div>
+<div class="field"><label for="itemTitle">Τίτλος</label><input id="itemTitle" placeholder="π.χ. Purple butterfly"></div>
+<div class="field"><label for="itemUrl">Link εικόνας ή GIF</label><input id="itemUrl" type="url" placeholder="https://...jpg ή .gif"></div>
+</div>
+<div class="admin-actions"><button class="action primary" id="addItem">＋ Προσθήκη</button><button class="action" id="exportData">↓ Εξαγωγή catalog.json</button><label class="action" for="importFile">↑ Εισαγωγή catalog.json</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+<div class="status" id="status" aria-live="polite"></div><div class="manage-list" id="manageList"></div>
+<p class="note">Σημαντικό: οι προσθήκες αποθηκεύονται σε αυτόν τον browser. Για να εμφανιστούν δημόσια σε όλους στο GitHub Pages, πάτησε «Εξαγωγή catalog.json» και ανέβασε το αρχείο στο ίδιο repository με το index.html. Η σελίδα φιλοξενείται ως στατικό site στο GitHub Pages. Για πραγματική ασφαλή σύνδεση διαχειριστή χρειάζεται υπηρεσία ταυτοποίησης/backend· ένας κωδικός γραμμένος μόνο μέσα στο HTML/JavaScript δεν είναι ασφαλής.</p>
+</section><footer>♡ CHRISTINA • PURPLE DREAMS ♡<br></footer></div>
+<script>
+const categories=['gif','pcback','avatars','signatures','backgrounds','glitter','decorations','collection'];
+const labels={gif:'GIF',pcback:'PC BACK',avatars:'AVATARS',signatures:'SIGNATURES',backgrounds:'BACKGROUNDS',glitter:'GLITTER',decorations:'DECORATIONS',collection:'MY COLLECTION'};
+let items=[];
+const statusEl=document.getElementById('status');
+function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function render(){categories.forEach(cat=>{const box=document.getElementById('gallery-'+cat);box.innerHTML='';const group=items.filter(x=>x.category===cat);if(!group.length){return}group.forEach(item=>{const tile=document.createElement('article');tile.className='tile';const img=document.createElement('img');img.src=item.url;img.alt=item.title;img.loading='lazy';img.onerror=()=>{img.alt='Η εικόνα δεν φορτώθηκε — έλεγξε το link.';img.removeAttribute('src')};const title=document.createElement('strong');title.textContent=item.title;tile.append(img,title);box.append(tile)})});renderManager()}
+function renderManager(){const list=document.getElementById('manageList');list.innerHTML='';if(!items.length){list.textContent='Δεν υπάρχουν καταχωρήσεις ακόμη.';return}items.forEach((item,index)=>{const row=document.createElement('div');row.className='manage-row';const name=document.createElement('span');name.textContent=labels[item.category]+' — '+item.title;const del=document.createElement('button');del.className='delete';del.textContent='Διαγραφή';del.addEventListener('click',()=>{items.splice(index,1);save();render();statusEl.textContent='Η καταχώρηση διαγράφηκε.'});row.append(name,del);list.append(row)})}
+function save(){try{localStorage.setItem('christinaXatspaceItems',JSON.stringify(items))}catch(e){statusEl.textContent='Δεν ήταν δυνατή η τοπική αποθήκευση.'}}
+function load(){try{const local=localStorage.getItem('christinaXatspaceItems');if(local){items=JSON.parse(local);return}}catch(e){}fetch('./catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(Array.isArray(data)){items=data.filter(x=>x&&categories.includes(x.category)&&safeUrl(x.url));render()}}).catch(()=>{})}
+document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===button.dataset.target));document.getElementById('admin').classList.remove('open')}));
+let adminUnlocked=false;
+function syncAdminAccess(){
+ const requested=window.location.hash==='#christina-admin';
+ if(requested&&!adminUnlocked){
+   const entered=window.prompt('Κωδικός διαχείρισης:');
+   if(entered==='1972'){adminUnlocked=true;}
+   else{
+     window.alert('Λάθος κωδικός.');
+     history.replaceState(null,'',window.location.pathname+window.location.search);
+   }
+ }
+ document.getElementById('admin').classList.toggle('open',requested&&adminUnlocked);
+}
+window.addEventListener('hashchange',syncAdminAccess);
+syncAdminAccess();
+document.getElementById('addItem').addEventListener('click',()=>{const category=document.getElementById('category').value;const title=document.getElementById('itemTitle').value.trim();const url=safeUrl(document.getElementById('itemUrl').value.trim());if(!title||!url){statusEl.textContent='Συμπλήρωσε τίτλο και έγκυρο link εικόνας/GIF (https://).';return}items.push({category,title,url});save();render();document.getElementById('itemTitle').value='';document.getElementById('itemUrl').value='';statusEl.textContent='Προστέθηκε! Για δημόσια ενημέρωση, κάνε εξαγωγή και ανέβασε το catalog.json στο GitHub.'});
+document.getElementById('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='catalog.json';a.click();URL.revokeObjectURL(a.href);statusEl.textContent='Έτοιμο το catalog.json για ανέβασμα στο GitHub.'});
+document.getElementById('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data))throw Error();items=data.filter(x=>x&&categories.includes(x.category)&&typeof x.title==='string'&&safeUrl(x.url)).map(x=>({...x,url:safeUrl(x.url)}));save();render();statusEl.textContent='Η συλλογή εισήχθη.'}catch(err){statusEl.textContent='Το αρχείο JSON δεν είναι έγκυρο.'}e.target.value=''});
+load();render();
+</script></body></html>
